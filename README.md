@@ -149,4 +149,3 @@ MIT License - See LICENSE file for details
 ---
 
 **Fighting invasive species with AI and autonomous systems!** 🌊🤖🐜
-# pla-mhor-kang-dum-hunt
