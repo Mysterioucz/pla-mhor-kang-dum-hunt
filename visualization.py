@@ -119,11 +119,12 @@ def plot_grid_path(
     ax.set_xlim(-0.5, cols - 0.5)
     ax.set_ylim(rows - 0.5, -0.5)
 
-    # Set ticks to align grid lines
-    ax.set_xticks(range(cols))
-    ax.set_yticks(range(rows))
+    # Set ticks at integers for labels
+    ax.set_xticks(np.arange(0, cols, 1))
+    ax.set_yticks(np.arange(0, rows, 1))
 
-    # Set minor ticks for grid lines at cell borders
+    # Set minor ticks at 0.5 offsets for grid lines (cell borders)
+    # This frames the 1-unit cells, matching the WaterMap style
     ax.set_xticks(np.arange(-0.5, cols, 1), minor=True)
     ax.set_yticks(np.arange(-0.5, rows, 1), minor=True)
 
@@ -131,11 +132,11 @@ def plot_grid_path(
     ax.set_ylabel("Row", fontsize=12)
     ax.set_title(title, fontsize=14, fontweight="bold")
     ax.legend(fontsize=10)
-    
+
     # Grid on minor ticks only
     ax.grid(which="minor", color="gray", linestyle="-", linewidth=0.5, alpha=0.5)
     ax.grid(visible=False, which="major")
-    
+
     ax.set_aspect("equal")
 
     plt.tight_layout()
@@ -225,12 +226,20 @@ def plot_tsp_tour(
     ax.set_ylabel("Y Coordinate", fontsize=12)
     ax.set_title(title, fontsize=14, fontweight="bold")
     ax.legend(fontsize=10)
-    
-    # Set ticks every 10 units for a clear grid
-    ax.set_xticks(np.arange(0, 101, 10))
-    ax.set_yticks(np.arange(0, 101, 10))
-    ax.grid(True, color='gray', linestyle='-', linewidth=0.5, alpha=0.3)
-    
+
+    # Set ticks every 20 units for labels
+    ax.set_xticks(np.arange(0, 101, 20))
+    ax.set_yticks(np.arange(0, 101, 20))
+
+    # Set minor ticks at 2.5 offsets for grid lines (framing the 5-unit cells)
+    # This matches the WaterMap style where grid lines are between the coordinates
+    ax.set_xticks(np.arange(-2.5, 102.5, 5), minor=True)
+    ax.set_yticks(np.arange(-2.5, 102.5, 5), minor=True)
+
+    # Grid on minor ticks only
+    ax.grid(which="minor", color="gray", linestyle="-", linewidth=0.5, alpha=0.5)
+    ax.grid(visible=False, which="major")
+
     ax.set_aspect("equal")
 
     plt.tight_layout()

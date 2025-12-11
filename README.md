@@ -48,12 +48,28 @@ jupyter notebook main.ipynb
 ```
 Swarm-Intelligence/
 ├── main.ipynb                 # Main experimental notebook
+├── create_tsp_video.py       # Video generation script for TSP
 ├── aco_base.py               # Base ACO algorithm implementation
 ├── aco_shortest_path.py      # Grid-based pathfinding ACO
 ├── aco_tsp.py               # TSP-specific ACO implementation
 ├── visualization.py          # Plotting and analysis utilities
 └── README.md                # This file
 ```
+
+## 🎥 Video Visualization
+
+We have included a script to generate a video visualization of the swarm intelligence in action.
+
+```bash
+python create_tsp_video.py
+```
+
+This generates `tsp_optimization.gif` which visualizes:
+
+- **Global Best Path (Blue)**: The best route found so far
+- **Iteration Best Path (Cyan)**: The best route in the current iteration
+- **Pheromone Trails (Purple)**: The collective memory of the swarm
+- **Ant Exploration (Faint Green)**: The chaotic exploration of individual ants
 
 ## 🧪 Experiments Included
 
